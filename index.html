@@ -1,409 +1,296 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b2b20" />
   <title>Kolono Camp Adventure — Sewa Tenda & Perlengkapan Camping</title>
-  <meta name="description"
-    content="Sewa tenda dan perlengkapan camping lengkap dengan harga terjangkau di Kolono Camp Adventure. Paket camping hemat untuk 2 hingga 6 orang." />
+  <meta name="description" content="Sewa tenda dan perlengkapan camping lengkap di Kolono. Cek stok real-time, pilih paket hemat, pesan online cepat, dan konfirmasi via WhatsApp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="logo-kolono.png" type="image/png" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
   <header class="site-header" id="beranda">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="container nav-wrap">
-      <a href="#beranda" class="brand" aria-label="Kolono Camp Adventure">
+      <a href="#beranda" class="brand" aria-label="Kolono Camp Adventure Beranda">
         <span class="brand-mark">
-          <img src="kolono.png" alt="Logo Kolono Camp Adventure" class="logo-img">
+          <img src="logo-kolono.png" alt="Logo Kolono Camp Adventure" width="48" height="48" />
         </span>
         <span class="brand-text"><strong>KOLONO</strong><small>CAMP ADVENTURE</small></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="nav" id="nav">
-        <a href="#beranda">Beranda</a>
-        <a href="#paket">Paket Camping</a>
-        <a href="#harga">Daftar Harga</a>
-        <a href="#kalkulator">Hitung Sewa</a>
-        <a href="#kontak">Kontak</a>
-        <a class="nav-wa"
-          href="https://wa.me/6282260069725?text=Halo%20Kolono%20Camp%20Adventure%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20alat%20camping."
-          target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .12 5.37.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.94-5.37 11.94-11.94 0-3.19-1.24-6.19-3.49-8.45ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.9 9.9 0 0 1-1.52-5.22c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.85-9.93 9.85Zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-          </svg>
-          Chat WhatsApp
-        </a>
+      <nav class="nav" id="nav" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#paket" class="nav-link">Paket Hemat</a>
+        <a href="#katalog" class="nav-link">Katalog</a>
+        <a href="#cara" class="nav-link">Cara Sewa</a>
+        <a href="#lacak" class="nav-link">Lacak Pesanan</a>
+        <div class="nav-actions">
+          <a href="admin.html" class="admin-link" title="Masuk ke halaman kasir & admin">
+            <span class="admin-ico" data-icon="lock"></span>
+            <span>Kasir / Admin</span>
+          </a>
+          <button type="button" class="cart-trigger" id="cartOpenBtn" aria-label="Buka keranjang sewa">
+            <span data-icon="cart"></span>
+            <span class="cart-label">Keranjang</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="eyebrow">SEWA ALAT CAMPING • KOLONO</span>
-          <h1>Petualangan Nyaman,<br /><span>Tanpa Ribet Bawa Alat</span></h1>
-          <p>Sewa tenda, carry, kompor, meja, kursi, hingga alat masak dengan harga ramah di kantong. Pilih satuan atau
-            paket lengkap siap berangkat!</p>
+          <div class="hero-pill">
+            <span class="live-dot"></span>
+            <span>SEWA ALAT CAMPING • KOLONO</span>
+          </div>
+          <h1>Petualangan Nyaman,<br /><span class="text-grad">Tanpa Ribet Bawa Alat.</span></h1>
+          <p class="hero-lead">Sewa tenda, carrier, kompor, meja, kursi, hingga paket lengkap siap berangkat. Cek stok langsung, atur tanggal sewa, dan pesan dalam hitungan detik.</p>
           <div class="hero-actions">
-            <a href="#paket" class="btn btn-primary">Lihat Paket Camping</a>
-            <a href="#kontak" class="btn btn-ghost">Hubungi Kami</a>
+            <a href="#katalog" class="btn btn-primary btn-lg">
+              <span>Sewa Sekarang</span>
+              <span data-icon="arrowRight"></span>
+            </a>
+            <a href="#paket" class="btn btn-glass btn-lg">Lihat Paket Hemat</a>
           </div>
-          <div class="hero-points">
-            <div><span class="dot"></span> Harga transparan</div>
-            <div><span class="dot"></span> Alat bersih &amp; terawat</div>
-            <div><span class="dot"></span> Bisa pesan via WhatsApp</div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong id="heroProductCount">12+</strong>
+              <span>Pilihan Perlengkapan</span>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+              <strong id="heroMinPrice">Rp 10rb</strong>
+              <span>Harga Satuan / hari</span>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Alat Bersih &amp; Siap Pakai</span>
+            </div>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 520 400" class="scene">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#0E3A2B" />
-                <stop offset="1" stop-color="#1E6B4B" />
-              </linearGradient>
-              <linearGradient id="tent" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#F6B55B" />
-                <stop offset="1" stop-color="#E88B33" />
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="520" height="400" rx="28" fill="url(#sky)" />
-            <circle cx="418" cy="76" r="34" fill="#FFE2A8" opacity=".95" />
-            <g fill="#FFF4D6">
-              <circle cx="72" cy="58" r="2.2" />
-              <circle cx="140" cy="96" r="1.6" />
-              <circle cx="230" cy="46" r="2" />
-              <circle cx="300" cy="88" r="1.5" />
-              <circle cx="470" cy="140" r="1.8" />
-              <circle cx="190" cy="128" r="1.4" />
-            </g>
-            <path d="M0 270 110 120l90 120 75-85 120 145 125-90v190H0Z" fill="#154F3A" />
-            <path d="M0 300 95 190l95 110 90-65 115 95 125-70v140H0Z" fill="#0D3728" />
-            <path d="M0 335q130-30 260 0t260 0v65H0Z" fill="#08261C" />
-            <g>
-              <ellipse cx="256" cy="342" rx="150" ry="18" fill="#061C15" opacity=".7" />
-              <path d="M256 195 148 338h216L256 195Z" fill="url(#tent)" />
-              <path d="M256 195 148 338h62l46-143Z" fill="#F9C97E" />
-              <path d="M256 195 286 338h78L256 195Z" fill="#D87A28" opacity=".55" />
-              <path d="M256 260 214 338h84l-42-78Z" fill="#123327" />
-              <path d="M256 195v143" stroke="#123327" stroke-width="3" opacity=".5" />
-            </g>
-            <g>
-              <rect x="372" y="316" width="22" height="24" rx="5" fill="#8C5A32" />
-              <path d="M383 312c-10-14 6-18 0-32" stroke="#FFE2A8" stroke-width="3" stroke-linecap="round" fill="none"
-                opacity=".85" />
-              <path d="M64 330c0-16 12-28 28-28s28 12 28 28" fill="#1E6B4B" stroke="#0A2E21" stroke-width="3" />
-              <circle cx="92" cy="302" r="10" fill="#F4A340" />
-            </g>
-            <g fill="#0B3124">
-              <path d="M36 336h14v40H36z" />
-              <path d="M468 336h14v40h-14z" />
-              <circle cx="43" cy="326" r="26" />
-              <circle cx="475" cy="326" r="26" />
-            </g>
-          </svg>
-          <div class="art-badge">
-            <strong>Mulai Rp 85.000</strong>
-            <span>/ paket lengkap</span>
+
+        <div class="hero-art">
+          <div class="hero-scene-wrap">
+            <svg viewBox="0 0 560 420" class="scene" role="img" aria-label="Ilustrasi tenda camping di bawah langit malam pegunungan">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#08261c" />
+                  <stop offset="0.55" stop-color="#124c37" />
+                  <stop offset="1" stop-color="#1f7352" />
+                </linearGradient>
+                <linearGradient id="tentGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffc36b" />
+                  <stop offset="1" stop-color="#ee8f2d" />
+                </linearGradient>
+                <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffb84d" stop-opacity=".5" />
+                  <stop offset="1" stop-color="#ffb84d" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="560" height="420" rx="30" fill="url(#skyGrad)" />
+              <circle cx="448" cy="80" r="34" fill="#ffe8b8" opacity=".95" />
+              <circle cx="434" cy="70" r="30" fill="#0d3d2c" opacity=".35" />
+              <g fill="#FFF4D6">
+                <circle cx="64" cy="58" r="2.2" /><circle cx="140" cy="96" r="1.6" /><circle cx="232" cy="50" r="2.2" />
+                <circle cx="304" cy="92" r="1.5" /><circle cx="510" cy="140" r="1.8" /><circle cx="192" cy="132" r="1.4" />
+                <circle cx="84" cy="140" r="1.4" /><circle cx="350" cy="50" r="1.6" /><circle cx="490" cy="46" r="1.4" />
+              </g>
+              <path d="M0 275 115 118l95 126 78-88 126 152 146-98v210H0Z" fill="#154F3A" />
+              <path d="m115 118-24 32 20-6 12 12 16-14Z" fill="#e8f3ed" opacity=".25" />
+              <path d="M0 312 100 196l98 114 96-68 122 96 144-74v156H0Z" fill="#0D3728" />
+              <path d="M0 348q140-30 280 0t280 0v72H0Z" fill="#08261C" />
+              <ellipse cx="270" cy="356" rx="170" ry="20" fill="#051a12" opacity=".7" />
+              <path d="M270 196 154 350h232L270 196Z" fill="url(#tentGrad)" />
+              <path d="M270 196 154 350h66l50-154Z" fill="#FFD08A" />
+              <path d="M270 196 302 350h84L270 196Z" fill="#D87A28" opacity=".5" />
+              <path d="M270 266 225 350h90l-45-84Z" fill="#123327" />
+              <path d="M270 196v154" stroke="#123327" stroke-width="3" opacity=".5" />
+              <circle cx="128" cy="356" r="58" fill="url(#fireGlow)" />
+              <g>
+                <path d="m116 368 24-8M118 360l22 8" stroke="#7a4b25" stroke-width="5" stroke-linecap="round" />
+                <path d="M128 336c-8 10-10 18 0 24 10-6 8-14 0-24Z" fill="#ff8a2b" />
+                <path d="M128 345c-4 5-4 10 0 13 4-3 4-8 0-13Z" fill="#ffe08a" />
+              </g>
+              <g>
+                <rect x="398" y="324" width="24" height="26" rx="6" fill="#8C5A32" />
+                <rect x="402" y="319" width="16" height="7" rx="3" fill="#d9a45b" />
+                <path d="M410 314c-10-14 6-18 0-32" stroke="#FFE2A8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8" />
+              </g>
+              <g fill="#0B3124">
+                <path d="M34 344h14v44H34z" /><path d="M504 344h14v44h-14z" />
+                <circle cx="41" cy="332" r="28" /><circle cx="511" cy="332" r="28" />
+              </g>
+            </svg>
+            <div class="float-card float-stock">
+              <span class="float-ico green" data-icon="box"></span>
+              <div>
+                <small>Stok Real-Time</small>
+                <strong id="heroStockTotal">Memuat stok...</strong>
+              </div>
+            </div>
+            <div class="float-card float-price">
+              <small>Mulai dari</small>
+              <strong id="heroPackagePrice">Rp 85.000</strong>
+              <span>/ paket per hari</span>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div class="container trust-bar-wrap">
+        <div class="trust-bar">
+          <div class="trust-item"><span class="trust-ico" data-icon="shield"></span><div><strong>Bersih &amp; Terawat</strong><small>Dicek sebelum disewakan</small></div></div>
+          <div class="trust-item"><span class="trust-ico" data-icon="bolt"></span><div><strong>Stok Real-Time</strong><small>Ketersediaan langsung akurat</small></div></div>
+          <div class="trust-item"><span class="trust-ico" data-icon="tag"></span><div><strong>Harga Transparan</strong><small>Hitung otomatis sesuai durasi</small></div></div>
+          <div class="trust-item"><span class="trust-ico" data-icon="whatsapp" data-brand="1"></span><div><strong>Respon Cepat</strong><small>Konfirmasi mudah via WhatsApp</small></div></div>
         </div>
       </div>
     </section>
 
-    <section class="section paket" id="paket">
+    <section class="section paket-section" id="paket">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">PAKET HEMAT</span>
-          <h2>Paket Camping Siap Berangkat</h2>
-          <p>Semua perlengkapan utama sudah termasuk. Tinggal pilih kapasitas sesuai rombonganmu!</p>
+          <span class="eyebrow">PAKET HEMAT SIAP BERANGKAT</span>
+          <h2>Semua Perlengkapan Utama, Satu Paket Lengkap</h2>
+          <p>Tinggal pilih kapasitas sesuai rombonganmu. Harga transparan per hari dan bisa langsung ditambah item satuan.</p>
         </div>
-        <div class="package-grid">
-          <article class="package-card">
-            <div class="package-top">
-              <span class="tag">Untuk 2–3 Orang</span>
-              <h3>Paket Camping Mini</h3>
-              <p class="package-price">Rp 85.000<small>/ paket</small></p>
-            </div>
-            <ul class="package-list">
-              <li>Tenda 2–3 orang</li>
-              <li>Carry ukuran 40 L</li>
-              <li>Kompor</li>
-              <li>Meja</li>
-              <li>Kursi</li>
-              <li>Alat masak</li>
-            </ul>
-            <a class="btn btn-primary btn-block wa-order" target="_blank" rel="noopener"
-              data-message="Halo Kolono Camp Adventure! Saya ingin memesan Paket Camping Mini (2-3 orang) seharga Rp 85.000. Mohon info ketersediaannya ya.">
-              Pesan via WhatsApp
-            </a>
-          </article>
-
-          <article class="package-card featured">
-            <div class="popular">PALING LARIS</div>
-            <div class="package-top">
-              <span class="tag">Untuk 3–4 Orang</span>
-              <h3>Paket Camping Keluarga</h3>
-              <p class="package-price">Rp 100.000<small>/ paket</small></p>
-            </div>
-            <ul class="package-list">
-              <li>Tenda 3–4 orang</li>
-              <li>Carry ukuran 40 L</li>
-              <li>Kompor</li>
-              <li>Meja</li>
-              <li>Kursi</li>
-              <li>Alat masak</li>
-            </ul>
-            <a class="btn btn-dark btn-block wa-order" target="_blank" rel="noopener"
-              data-message="Halo Kolono Camp Adventure! Saya ingin memesan Paket Camping Keluarga (3-4 orang) seharga Rp 100.000. Mohon info ketersediaannya ya.">
-              Pesan via WhatsApp
-            </a>
-          </article>
-
-          <article class="package-card">
-            <div class="package-top">
-              <span class="tag">Untuk 5–6 Orang</span>
-              <h3>Paket Camping Rombongan</h3>
-              <p class="package-price">Rp 105.000<small>/ paket</small></p>
-            </div>
-            <ul class="package-list">
-              <li>Tenda besar 5–6 orang</li>
-              <li>Carry ukuran 40 L</li>
-              <li>Kompor</li>
-              <li>Meja</li>
-              <li>Kursi</li>
-              <li>Alat masak</li>
-            </ul>
-            <a class="btn btn-primary btn-block wa-order" target="_blank" rel="noopener"
-              data-message="Halo Kolono Camp Adventure! Saya ingin memesan Paket Camping Rombongan (5-6 orang) seharga Rp 105.000. Mohon info ketersediaannya ya.">
-              Pesan via WhatsApp
-            </a>
-          </article>
+        <div class="package-grid" id="packageGrid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
         </div>
-        <p class="package-note">Catatan: Harga paket sudah termasuk 1 carry ukuran 40 L, 1 kompor, 1 meja, 1 kursi, dan
-          1 set alat masak. Ingin upgrade carry 60 L? Tambah Rp 10.000 saja.</p>
+        <div class="package-note-bar">
+          <span class="note-ico" data-icon="info"></span>
+          <p><strong>Info Paket:</strong> Harga dihitung per hari sewa. Butuh tambahan kursi, alat masak, atau upgrade carrier? Tambahkan langsung dari katalog satuan di bawah.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section harga" id="harga">
+    <section class="section catalog-section" id="katalog">
+      <div class="container">
+        <div class="section-head left-head">
+          <div>
+            <span class="eyebrow">KATALOG &amp; DAFTAR HARGA</span>
+            <h2>Racik Perlengkapan Sesukamu</h2>
+            <p>Cari dan pilih per item. Stok yang tampil adalah stok yang benar-benar tersedia saat ini.</p>
+          </div>
+          <div class="catalog-search-box">
+            <span data-icon="search"></span>
+            <input type="search" id="catalogSearch" placeholder="Cari tenda, kompor, kursi..." aria-label="Cari perlengkapan" />
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter kategori"></div>
+          <div class="sort-wrap">
+            <label for="catalogSort">Urutkan</label>
+            <select id="catalogSort">
+              <option value="default">Urutan standar</option>
+              <option value="price_asc">Harga terendah</option>
+              <option value="price_desc">Harga tertinggi</option>
+              <option value="stock_desc">Stok terbanyak</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="catalog-count" id="catalogCount"></p>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="cara">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">DAFTAR HARGA</span>
-          <h2>Sewa Satuan / Perlengkapan</h2>
-          <p>Mau racik sendiri sesuai kebutuhan? Pilih per item dengan harga bersahabat di bawah ini.</p>
+          <span class="eyebrow">STRUKTUR PESANAN EFEKTIF</span>
+          <h2>Pesan Cepat, Cuma 4 Langkah</h2>
+          <p>Alur pemesanan dibuat ringkas agar kamu tidak perlu mengetik rincian manual ke WhatsApp.</p>
         </div>
-        <div class="price-grid">
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M12 3 2 20h20L12 3Z" />
-                <path d="M12 3v17" />
-                <path d="m12 20-4-7 4 3 4-3-4 7Z" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Tenda 2–3 Orang</h3><span>Tenda ringan &amp; mudah dipasang</span>
-            </div>
-            <strong class="price">Rp 30.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M12 3 2 20h20L12 3Z" />
-                <path d="M12 3v17" />
-                <path d="m12 20-4-7 4 3 4-3-4 7Z" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Tenda 3–4 Orang</h3><span>Ruang lebih lega untuk teman</span>
-            </div>
-            <strong class="price">Rp 45.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M12 3 2 20h20L12 3Z" />
-                <path d="M12 3v17" />
-                <path d="m12 20-4-7 4 3 4-3-4 7Z" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Tenda 4–5 Orang</h3><span>Kapasitas besar, muat rombongan</span>
-            </div>
-            <strong class="price">Rp 50.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M6 8h12l2 12H4L6 8Z" />
-                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-                <path d="M9 13h6" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Carry Ukuran 40 L</h3><span>Cocok untuk trip singkat</span>
-            </div>
-            <strong class="price">Rp 15.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M5 8h14l2 12H3L5 8Z" />
-                <path d="M8 8V6a4 4 0 0 1 8 0v2" />
-                <path d="M8 13h8" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Carry Ukuran 60 L</h3><span>Lebih muat untuk perjalanan jauh</span>
-            </div>
-            <strong class="price">Rp 25.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M4 11h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5Z" />
-                <path d="M16 12h3a2 2 0 0 1 0 4h-3" />
-                <path d="M7 7c0-2 2-2 2-4" />
-                <path d="M12 7c0-2 2-2 2-4" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Kompor</h3><span>Siap untuk masak di alam</span>
-            </div>
-            <strong class="price">Rp 10.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M5 10h14v3a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-3Z" />
-                <path d="M7 18v3" />
-                <path d="M17 18v3" />
-                <path d="M8 10V5a2 2 0 0 1 4 0v5" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Kursi</h3><span>Lipat &amp; nyaman untuk santai</span>
-            </div>
-            <strong class="price">Rp 10.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect x="2" y="8" width="20" height="3" rx="1" />
-                <path d="M5 11v9" />
-                <path d="M19 11v9" />
-                <path d="M5 20v2" />
-                <path d="M19 20v2" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Meja</h3><span>Meja lipat untuk makan &amp; persiapan</span>
-            </div>
-            <strong class="price">Rp 10.000</strong>
-          </div>
-          <div class="price-card">
-            <div class="price-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M4 12h16v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2Z" />
-                <path d="M2 12h20" />
-                <path d="M8 7c0-1.5 1-2 1-3" />
-                <path d="M12 7c0-1.5 1-2 1-3" />
-                <path d="M16 7c0-1.5 1-2 1-3" />
-              </svg>
-            </div>
-            <div class="price-info">
-              <h3>Alat Masak</h3><span>Set perlengkapan masak camping</span>
-            </div>
-            <strong class="price">Rp 10.000</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section kalkulator" id="kalkulator">
-      <div class="container calc-wrap">
-        <div class="calc-intro">
-          <span class="eyebrow">HITUNG ESTIMASI</span>
-          <h2>Racik Sewa Sesuai Kebutuhan</h2>
-          <p>Tentukan jumlah tiap perlengkapan, lalu langsung kirim estimasi pesananmu lewat WhatsApp.</p>
-          <div class="calc-total-box">
-            <span>Total Estimasi Sewa</span>
-            <strong id="calcTotal">Rp 0</strong>
-            <small id="calcSummary">Belum ada item dipilih</small>
-            <button type="button" class="btn btn-dark btn-block" id="calcOrder">Kirim Pesanan via WhatsApp</button>
-          </div>
-        </div>
-        <div class="calc-items" id="calcItems"></div>
-      </div>
-    </section>
-
-    <section class="section cara" id="cara">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">CARA PESAN</span>
-          <h2>Mudah, Cuma 3 Langkah</h2>
-        </div>
-        <div class="steps">
-          <div class="step"><span class="step-num">01</span>
-            <h3>Pilih Paket / Item</h3>
-            <p>Tentukan paket camping atau pilih perlengkapan satuan sesuai jumlah rombongan.</p>
-          </div>
-          <div class="step"><span class="step-num">02</span>
-            <h3>Chat WhatsApp</h3>
-            <p>Kirim pesanan dan jadwal pemakaian ke WhatsApp kami untuk konfirmasi ketersediaan.</p>
-          </div>
-          <div class="step"><span class="step-num">03</span>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <span class="step-ico" data-icon="cart"></span>
+            <h3>Pilih Barang</h3>
+            <p>Klik paket atau tambahkan perlengkapan satuan ke keranjang sewa.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <span class="step-ico" data-icon="calendar"></span>
+            <h3>Atur Jadwal &amp; Data</h3>
+            <p>Pilih tanggal ambil &amp; kembali. Total otomatis dihitung sesuai durasi.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <span class="step-ico" data-icon="whatsapp" data-brand="1"></span>
+            <h3>Konfirmasi WhatsApp</h3>
+            <p>Dapatkan kode pesanan &amp; kirim rincian otomatis ke WhatsApp kami.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <span class="step-ico" data-icon="sparkles"></span>
             <h3>Ambil &amp; Berangkat</h3>
-            <p>Ambil alat di lokasi kami, pasang tenda, dan nikmati petualanganmu!</p>
-          </div>
+            <p>Datang ke lokasi sesuai kesepakatan, ambil alat, dan selamat berpetualang!</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section kontak" id="kontak">
-      <div class="container contact-card">
-        <div>
-          <span class="eyebrow">HUBUNGI KAMI</span>
-          <h2>Siap Bantu Petualanganmu</h2>
-          <p>Punya pertanyaan soal ketersediaan, harga, atau pengambilan alat? Langsung chat saja!</p>
+    <section class="section track-section" id="lacak">
+      <div class="container track-grid">
+        <div class="track-card">
+          <span class="eyebrow">SUDAH PESAN?</span>
+          <h2>Lacak Status Pesananmu</h2>
+          <p>Masukkan kode pesanan yang kamu dapat setelah checkout (contoh: <code>KLN-261230-A1B2</code>).</p>
+          <form id="trackForm" class="track-form">
+            <div class="track-input-wrap">
+              <span data-icon="search"></span>
+              <input type="text" id="trackCodeInput" placeholder="Masukkan kode pesanan..." autocomplete="off" required />
+            </div>
+            <button type="submit" class="btn btn-dark" id="trackSubmitBtn">Cek Status</button>
+          </form>
+          <div id="trackResult" class="track-result" aria-live="polite"></div>
         </div>
-        <div class="socials">
-          <a class="social social-wa"
-            href="https://wa.me/6282260069725?text=Halo%20Kolono%20Camp%20Adventure%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20alat%20camping."
-            target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .12 5.37.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.94-5.37 11.94-11.94 0-3.19-1.24-6.19-3.49-8.45ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.9 9.9 0 0 1-1.52-5.22c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.85-9.93 9.85Zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-            </svg>
-            <span><small>WhatsApp</small><strong>0822-6006-9725</strong></span>
-          </a>
-          <a class="social social-ig" href="https://www.instagram.com/kolono_camping_01/" target="_blank"
-            rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.43.37 1.06.42 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.17-1.06.37-2.23.42-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.43-.37-1.06-.42-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.17 1.06-.37 2.23-.42 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14c-.3.76-.5 1.64-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.13 5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.42-12.09a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" />
-            </svg>
-            <span><small>Instagram</small><strong>@kolono_camping_01</strong></span>
+
+        <div class="contact-panel">
+          <span class="eyebrow light">HUBUNGI KAMI</span>
+          <h2>Siap Bantu Petualanganmu</h2>
+          <p class="contact-desc">Punya pertanyaan soal stok, lokasi pengambilan, atau ingin sewa langsung di tempat? Tim kasir kami siap membantu.</p>
+          <div class="contact-list">
+            <a class="contact-item" id="contactWaLink" href="https://wa.me/6282260069725" target="_blank" rel="noopener">
+              <span class="contact-ico wa" data-icon="whatsapp" data-brand="1"></span>
+              <span><small>WhatsApp Admin &amp; Kasir</small><strong id="contactWaText">0822-6006-9725</strong></span>
+            </a>
+            <a class="contact-item" href="https://www.instagram.com/kolono_camping_01/" target="_blank" rel="noopener" id="contactIgLink">
+              <span class="contact-ico ig" data-icon="instagram" data-brand="1"></span>
+              <span><small>Instagram</small><strong id="contactIgText">@kolono_camping_01</strong></span>
+            </a>
+            <div class="contact-item static">
+              <span class="contact-ico time" data-icon="clock"></span>
+              <span><small>Jam Operasional</small><strong id="contactHoursText">Setiap hari, 08.00 - 20.00 WITA</strong></span>
+            </div>
+          </div>
+          <p class="contact-address" id="contactAddressText" hidden></p>
+          <a href="admin.html" class="kasir-cta">
+            <span data-icon="store"></span>
+            <span>Datang langsung? Transaksi cepat tersedia di <strong>Kasir Toko</strong></span>
+            <span data-icon="arrowRight"></span>
           </a>
         </div>
       </div>
@@ -412,37 +299,173 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Kolono Camp Adventure. Semua hak dilindungi.</p>
-      <div class="footer-social">
-        <a class="footer-icon wa"
-          href="https://wa.me/6282260069725?text=Halo%20Kolono%20Camp%20Adventure%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20alat%20camping."
-          target="_blank" rel="noopener" aria-label="WhatsApp 082260069725">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .12 5.37.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.94-5.37 11.94-11.94 0-3.19-1.24-6.19-3.49-8.45ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.9 9.9 0 0 1-1.52-5.22c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.85-9.93 9.85Zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-          </svg>
-        </a>
-        <a class="footer-icon ig" href="https://www.instagram.com/kolono_camping_01/" target="_blank" rel="noopener"
-          aria-label="Instagram @kolono_camping_01">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.43.37 1.06.42 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.17-1.06.37-2.23.42-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.43-.37-1.06-.42-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.17 1.06-.37 2.23-.42 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14c-.3.76-.5 1.64-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91a5.9 5.9 0 0 0 1.38 2.13 5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.42-12.09a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" />
-          </svg>
-        </a>
+      <div class="footer-brand">
+        <img src="logo-kolono.png" alt="" width="34" height="34" />
+        <span>&copy; <span id="year"></span> <strong>Kolono Camp Adventure</strong>. Semua hak dilindungi.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#paket">Paket Hemat</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#lacak">Lacak Pesanan</a>
+        <a href="admin.html" class="footer-admin">Login Admin / Kasir</a>
       </div>
     </div>
   </footer>
 
-  <a class="floating-wa"
-    href="https://wa.me/6282260069725?text=Halo%20Kolono%20Camp%20Adventure%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20alat%20camping."
-    target="_blank" rel="noopener" aria-label="Chat WhatsApp Kolono Camp Adventure">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .12 5.37.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.94-5.37 11.94-11.94 0-3.19-1.24-6.19-3.49-8.45ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.9 9.9 0 0 1-1.52-5.22c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.85-9.93 9.85Zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-    </svg>
+  <a class="floating-wa" id="floatingWa" href="https://wa.me/6282260069725" target="_blank" rel="noopener" aria-label="Chat WhatsApp Kolono Camp Adventure">
+    <span data-icon="whatsapp" data-brand="1"></span>
   </a>
 
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h3 id="cartDrawerTitle">Keranjang Sewa</h3>
+        <p id="cartHeaderSubtitle">Pilih barang dan tanggal sewa</p>
+      </div>
+      <button type="button" class="icon-btn" id="cartCloseBtn" aria-label="Tutup keranjang">
+        <span data-icon="x"></span>
+      </button>
+    </div>
+
+    <div class="cart-steps" id="cartStepsBar">
+      <div class="cart-step-pill active" data-step="1"><span>1</span> Barang &amp; Jadwal</div>
+      <div class="cart-step-line"></div>
+      <div class="cart-step-pill" data-step="2"><span>2</span> Data Pemesan</div>
+    </div>
+
+    <div class="cart-body" id="cartBodyStep1">
+      <div class="date-card">
+        <div class="date-card-head">
+          <span data-icon="calendar"></span>
+          <strong>Jadwal Sewa</strong>
+          <span class="duration-badge" id="cartDurationBadge">1 hari</span>
+        </div>
+        <div class="date-inputs">
+          <label>
+            <span>Tanggal Ambil</span>
+            <input type="date" id="cartStartDate" required />
+          </label>
+          <label>
+            <span>Tanggal Kembali</span>
+            <input type="date" id="cartEndDate" required />
+          </label>
+        </div>
+        <p class="date-error" id="cartDateError" hidden></p>
+        <small class="date-hint">Harga dihitung otomatis per hari sewa. Ambil &amp; kembali di hari yang sama dihitung 1 hari.</small>
+      </div>
+
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <div class="cart-suggestions" id="cartSuggestionsWrap">
+        <p class="suggestions-title">Lengkapi kebutuhanmu:</p>
+        <div class="suggestions-chips" id="cartSuggestions"></div>
+      </div>
+    </div>
+
+    <div class="cart-body" id="cartBodyStep2" hidden>
+      <button type="button" class="back-link" id="cartBackStep1">
+        <span data-icon="arrowLeft"></span> Ubah barang atau tanggal
+      </button>
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <div class="form-group">
+          <label for="coName">Nama Lengkap <em>*</em></label>
+          <input type="text" id="coName" placeholder="Contoh: Andi Pratama" autocomplete="name" required maxlength="100" />
+        </div>
+        <div class="form-group">
+          <label for="coPhone">Nomor WhatsApp Aktif <em>*</em></label>
+          <input type="tel" id="coPhone" placeholder="Contoh: 081234567890" autocomplete="tel" required />
+          <small>Konfirmasi ketersediaan &amp; pembayaran akan dikirim ke nomor ini.</small>
+        </div>
+        <div class="form-group">
+          <span class="form-label">Rencana Pembayaran</span>
+          <div class="pay-options" id="coPaymentOptions">
+            <label class="pay-option"><input type="radio" name="coPayment" value="transfer" checked /><span><strong>Transfer</strong><small>Info rekening via WA</small></span></label>
+            <label class="pay-option"><input type="radio" name="coPayment" value="cash" /><span><strong>Bayar di Tempat</strong><small>Tunai saat ambil</small></span></label>
+            <label class="pay-option"><input type="radio" name="coPayment" value="qris" /><span><strong>QRIS</strong><small>Scan QR di kasir</small></span></label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="coNotes">Catatan Pesanan <small>(opsional)</small></label>
+          <textarea id="coNotes" rows="2" maxlength="1000" placeholder="Contoh: lokasi camping di gunung, minta tenda warna cerah..."></textarea>
+        </div>
+        <div class="co-summary" id="coSummary"></div>
+        <div class="secure-note">
+          <span data-icon="shield"></span>
+          <span>Stok langsung dicadangkan setelah pesanan dibuat. Kamu akan mendapat kode pesanan resmi.</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="cart-body success-view" id="cartBodySuccess" hidden>
+      <div class="success-anim">
+        <span data-icon="checkCircle"></span>
+      </div>
+      <h3 class="success-title">Pesanan Berhasil Dibuat!</h3>
+      <p class="success-desc">Stok sudah dicadangkan untukmu. Simpan kode pesanan ini dan kirim detailnya ke WhatsApp kami untuk konfirmasi cepat.</p>
+      <div class="order-code-box">
+        <span>Kode Pesanan</span>
+        <div class="order-code-row">
+          <strong id="successOrderCode">KLN-</strong>
+          <button type="button" class="copy-code-btn" id="copyOrderCodeBtn">Salin</button>
+        </div>
+      </div>
+      <div class="success-summary-mini" id="successSummaryMini"></div>
+      <div class="success-actions">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block btn-lg" id="successWaBtn">
+          <span data-icon="whatsapp" data-brand="1"></span>
+          <span>Kirim Detail ke WhatsApp</span>
+        </a>
+        <div class="success-secondary-row">
+          <button type="button" class="btn btn-outline" id="successPrintBtn">
+            <span data-icon="print"></span> Bukti Pesanan
+          </button>
+          <button type="button" class="btn btn-dark" id="successDoneBtn">Selesai</button>
+        </div>
+        <button type="button" class="link-btn" id="successTrackBtn">Lacak pesanan ini di halaman utama</button>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="cartFooterStep1">
+      <div class="cart-totals">
+        <div class="total-line muted"><span id="cartSubtotalLabel">Total estimasi sewa</span><span id="cartUnitCount">0 item</span></div>
+        <div class="total-line grand"><span>Total Sewa</span><strong id="cartGrandTotal">Rp 0</strong></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="cartToStep2Btn">
+        <span>Lanjut Isi Data Pemesan</span>
+        <span data-icon="arrowRight"></span>
+      </button>
+    </div>
+
+    <div class="cart-footer" id="cartFooterStep2" hidden>
+      <div class="cart-totals">
+        <div class="total-line grand"><span>Total Tagihan</span><strong id="checkoutGrandTotal">Rp 0</strong></div>
+      </div>
+      <button type="submit" form="checkoutForm" class="btn btn-wa btn-block btn-lg" id="checkoutSubmitBtn">
+        <span data-icon="lock"></span>
+        <span>Buat Pesanan Sekarang</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="receiptModalBackdrop" hidden>
+    <div class="modal-card receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+      <div class="modal-head">
+        <h3 id="receiptModalTitle">Bukti Pesanan</h3>
+        <button type="button" class="icon-btn" id="receiptCloseBtn" aria-label="Tutup bukti pesanan"><span data-icon="x"></span></button>
+      </div>
+      <div class="modal-body" id="receiptPreviewWrap"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="receiptWaBtn"><span data-icon="whatsapp" data-brand="1"></span> Kirim ke WhatsApp</button>
+        <button type="button" class="btn btn-primary" id="receiptPrintBtn"><span data-icon="print"></span> Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <div id="printArea" class="receipt-paper print-only" aria-hidden="true"></div>
+
+  <script src="icons.js"></script>
   <script src="script.js"></script>
 </body>
-
 </html>

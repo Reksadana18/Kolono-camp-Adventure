@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2b20" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kasir & Admin — Kolono Camp Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="logo-kolono.png" type="image/png" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <div class="login-orb login-orb-1" aria-hidden="true"></div>
+    <div class="login-orb login-orb-2" aria-hidden="true"></div>
+    <div class="login-grid">
+      <div class="login-info">
+        <div class="login-brand">
+          <img src="logo-kolono.png" alt="Logo Kolono Camp Adventure" />
+          <div><strong>KOLONO</strong><small>CAMP ADVENTURE</small></div>
+        </div>
+        <span class="login-pill">SISTEM KASIR & MANAJEMEN STOK</span>
+        <h1>Kelola Penyewaan Lebih <span>Cepat & Rapi.</span></h1>
+        <p>Satu dashboard untuk melayani pembeli di kasir, memantau stok real-time, memproses pesanan website, dan mencetak struk thermal.</p>
+        <ul class="login-points">
+          <li><span data-icon="bolt"></span><div><strong>Kasir POS Anti-Lama</strong><small>Klik produk, pilih pembayaran, hitung kembalian otomatis.</small></div></li>
+          <li><span data-icon="box"></span><div><strong>Stok Real-Time & Tercatat</strong><small>Stok otomatis terpotong & kembali saat barang selesai disewa.</small></div></li>
+          <li><span data-icon="shield"></span><div><strong>Aman dengan Login</strong><small>Proteksi sesi & CSRF, riwayat perubahan stok tersimpan rapi.</small></div></li>
+        </ul>
+      </div>
+
+      <div class="login-card-wrap">
+        <form class="login-card" id="loginForm" novalidate>
+          <div class="login-card-head">
+            <span class="login-lock" data-icon="lock"></span>
+            <h2>Masuk Panel Admin</h2>
+            <p>Masukkan akun administrator untuk melanjutkan.</p>
+          </div>
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" autocomplete="username" placeholder="Username admin" required maxlength="40" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="pw-field">
+              <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Password" required />
+              <button type="button" class="pw-toggle" id="toggleLoginPw" aria-label="Tampilkan password"><span data-icon="eye"></span></button>
+            </div>
+          </div>
+          <div class="form-alert error" id="loginError" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">Masuk Sekarang</button>
+          <a href="index.html" class="login-back-link"><span data-icon="arrowLeft"></span> Kembali ke Website Toko</a>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo-kolono.png" alt="" />
+        <div><strong>KOLONO</strong><small>ADMIN & KASIR</small></div>
+        <button type="button" class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup menu"><span data-icon="x"></span></button>
+      </div>
+
+      <nav class="side-nav" id="sideNav" aria-label="Menu admin">
+        <span class="side-section-label">OPERASIONAL</span>
+        <button type="button" class="side-item active" data-tab="pos">
+          <span data-icon="cash"></span><span class="side-label">Kasir (POS)</span><kbd>F2</kbd>
+        </button>
+        <button type="button" class="side-item" data-tab="dashboard">
+          <span data-icon="chart"></span><span class="side-label">Dashboard</span>
+        </button>
+        <button type="button" class="side-item" data-tab="transactions">
+          <span data-icon="receipt"></span><span class="side-label">Transaksi</span>
+          <em class="side-badge" id="pendingNavBadge" hidden>0</em>
+        </button>
+        <span class="side-section-label">INVENTARIS</span>
+        <button type="button" class="side-item" data-tab="products">
+          <span data-icon="box"></span><span class="side-label">Stok & Produk</span>
+          <em class="side-badge warn" id="lowStockNavBadge" hidden>0</em>
+        </button>
+        <span class="side-section-label">SISTEM</span>
+        <button type="button" class="side-item" data-tab="settings">
+          <span data-icon="settings"></span><span class="side-label">Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="index.html" target="_blank" rel="noopener" class="side-item link">
+          <span data-icon="store"></span><span class="side-label">Lihat Website</span><span data-icon="arrowRight" class="side-arrow"></span>
+        </a>
+        <button type="button" class="side-item logout" id="logoutBtn">
+          <span data-icon="logout"></span><span class="side-label">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn hamburger" id="sidebarToggleBtn" aria-label="Buka menu"><span data-icon="menu"></span></button>
+          <div class="topbar-title">
+            <h1 id="pageTitle">Kasir (POS)</h1>
+            <p id="pageSubtitle">Transaksi langsung pelanggan di tempat</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="clock-box"><span class="live-dot"></span><span id="liveClock">--:--:--</span></div>
+          <button type="button" class="icon-btn" id="quickRefreshBtn" title="Muat ulang data halaman ini" aria-label="Muat ulang data"><span data-icon="refresh"></span></button>
+          <div class="admin-chip">
+            <span class="admin-avatar" id="adminAvatar">A</span>
+            <div><strong id="adminNameLabel">admin</strong><small>Administrator</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-scroll">
+        <div class="pw-banner" id="defaultPwBanner" hidden>
+          <span data-icon="alert"></span>
+          <p><strong>Password masih bawaan.</strong> Demi keamanan, segera ubah password admin Anda.</p>
+          <button type="button" class="btn btn-sm btn-dark" data-go-tab="settings">Ganti Sekarang</button>
+          <button type="button" class="icon-btn sm" id="dismissPwBanner" aria-label="Tutup pengingat"><span data-icon="x"></span></button>
+        </div>
+
+        <section class="tab-panel" id="tab-pos">
+          <div class="pos-layout">
+            <div class="pos-catalog">
+              <div class="pos-toolbar">
+                <div class="search-box grow">
+                  <span data-icon="search"></span>
+                  <input type="search" id="posSearch" placeholder="Cari produk atau SKU... (tekan /)" autocomplete="off" />
+                </div>
+                <button type="button" class="icon-btn bordered" id="posRefreshBtn" title="Segarkan stok dari server" aria-label="Segarkan stok"><span data-icon="refresh"></span></button>
+              </div>
+              <div class="cat-pills" id="posCategories"></div>
+              <div class="pos-grid" id="posGrid"></div>
+            </div>
+
+            <div class="pos-cart-panel">
+              <div class="pos-cart-head">
+                <div>
+                  <h2>Detail Transaksi</h2>
+                  <small><span id="posItemCountBadge">0</span> unit dipilih</small>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="posClearCartBtn"><span data-icon="trash"></span> Reset</button>
+              </div>
+
+              <div class="pos-cart-items" id="posCartItems"></div>
+
+              <div class="pos-checkout-area">
+                <div class="pos-dates">
+                  <div class="mini-field">
+                    <label for="posStartDate">Tanggal Ambil</label>
+                    <input type="date" id="posStartDate" />
+                  </div>
+                  <div class="mini-field">
+                    <label for="posEndDate">Tanggal Kembali</label>
+                    <input type="date" id="posEndDate" />
+                  </div>
+                  <div class="days-chip" id="posDaysLabel">1 hari</div>
+                </div>
+                <p class="inline-error" id="posDateError" hidden></p>
+
+                <div class="pos-cust-grid">
+                  <div class="mini-field">
+                    <label for="posCustomerName">Nama Pelanggan</label>
+                    <input type="text" id="posCustomerName" placeholder="Pelanggan Umum" maxlength="100" />
+                  </div>
+                  <div class="mini-field">
+                    <label for="posCustomerPhone">No. WA / HP <small>(opsional)</small></label>
+                    <input type="tel" id="posCustomerPhone" placeholder="08xxxxxxxxxx" />
+                  </div>
+                </div>
+
+                <div class="pos-extra-grid">
+                  <div class="mini-field">
+                    <label for="posDiscount">Diskon (Rp)</label>
+                    <input type="text" inputmode="numeric" id="posDiscount" value="0" />
+                  </div>
+                  <div class="mini-field">
+                    <label for="posFee">Biaya Tambahan</label>
+                    <input type="text" inputmode="numeric" id="posFee" value="0" />
+                  </div>
+                  <div class="mini-field">
+                    <label for="posDeposit">Deposit / Jaminan</label>
+                    <input type="text" inputmode="numeric" id="posDeposit" value="0" />
+                  </div>
+                </div>
+
+                <div class="pos-totals" id="posTotalsBox">
+                  <div class="t-row muted"><span>Subtotal</span><span id="posSubtotalText">Rp 0</span></div>
+                  <div class="t-row muted" id="posDiscountRow" hidden><span>Diskon</span><span id="posDiscountText">-Rp 0</span></div>
+                  <div class="t-row muted" id="posFeeRow" hidden><span>Biaya Tambahan</span><span id="posFeeText">Rp 0</span></div>
+                  <div class="t-row muted" id="posDepositRow" hidden><span>Deposit</span><span id="posDepositText">Rp 0</span></div>
+                  <div class="t-row grand"><span>TOTAL</span><strong id="posTotalText">Rp 0</strong></div>
+                </div>
+
+                <div class="pos-pay-methods" id="posPayMethods">
+                  <button type="button" class="pay-m active" data-pay-method="cash"><span data-icon="cash"></span> Tunai</button>
+                  <button type="button" class="pay-m" data-pay-method="transfer"><span data-icon="wallet"></span> Transfer</button>
+                  <button type="button" class="pay-m" data-pay-method="qris"><span data-icon="qr"></span> QRIS</button>
+                </div>
+
+                <div class="cash-shortcuts" id="posCashShortcuts">
+                  <button type="button" data-cash="pas">Uang Pas</button>
+                  <button type="button" data-cash="50000">50rb</button>
+                  <button type="button" data-cash="100000">100rb</button>
+                  <button type="button" data-cash="150000">150rb</button>
+                  <button type="button" data-cash="200000">200rb</button>
+                  <button type="button" data-cash="500000">500rb</button>
+                </div>
+
+                <div class="amount-paid-box">
+                  <div class="amount-paid-head">
+                    <label for="posAmountPaid">Uang Dibayar / Diterima</label>
+                    <button type="button" class="link-btn" id="posPaidAutoReset">Otomatis</button>
+                  </div>
+                  <div class="money-input">
+                    <span>Rp</span>
+                    <input type="text" inputmode="numeric" id="posAmountPaid" value="0" />
+                  </div>
+                  <div class="pay-status-line ok" id="posPayStatusLine">Kembalian: Rp 0</div>
+                </div>
+
+                <div class="pos-order-mode">
+                  <label class="radio-card"><input type="radio" name="posStatus" value="confirmed" checked /><span><strong>Barang Diambil</strong><small>Status: Sedang Disewa</small></span></label>
+                  <label class="radio-card"><input type="radio" name="posStatus" value="pending" /><span><strong>Booking Dulu</strong><small>Stok tetap dicadangkan</small></span></label>
+                </div>
+
+                <div class="mini-field" style="margin-top:10px;">
+                  <input type="text" id="posNotes" placeholder="Catatan transaksi (opsional)..." maxlength="1000" />
+                </div>
+
+                <div class="pos-bottom-actions">
+                  <label class="auto-print-label"><input type="checkbox" id="autoPrintCheck" /> Cetak struk otomatis</label>
+                  <button type="button" class="btn btn-primary btn-block btn-lg" id="posSubmitBtn">
+                    <span data-icon="checkCircle"></span> Bayar & Simpan Transaksi
+                  </button>
+                  <small class="kbd-hint">Pintasan keyboard: tekan <kbd>Ctrl</kbd> + <kbd>Enter</kbd> untuk langsung membayar</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-dashboard" hidden>
+          <div class="section-bar">
+            <p class="section-lead">Ringkasan performa toko & aktivitas penyewaan terkini.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="dashRefreshBtn"><span data-icon="refresh"></span> Segarkan</button>
+          </div>
+          <div class="stats-grid" id="dashStatsGrid"></div>
+          <div class="dash-two-col">
+            <div class="panel-card">
+              <div class="panel-head"><h3>Grafik Omzet 7 Hari</h3><small>Transaksi tidak dibatalkan</small></div>
+              <div class="chart-box" id="dashChart"></div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3>Stok Menipis</h3>
+                <button type="button" class="link-btn" data-go-tab="products">Kelola Stok</button>
+              </div>
+              <div id="dashLowStock"></div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Pesanan & Transaksi Terbaru</h3>
+              <button type="button" class="link-btn" data-go-tab="transactions">Lihat Semua</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table compact">
+                <thead><tr><th>Kode / Waktu</th><th>Pelanggan</th><th>Total</th><th>Pembayaran</th><th>Status</th><th>Aksi Cepat</th></tr></thead>
+                <tbody id="dashRecentTrx"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-products" hidden>
+          <div class="panel-card">
+            <div class="panel-toolbar">
+              <div class="search-box">
+                <span data-icon="search"></span>
+                <input type="search" id="prodSearch" placeholder="Cari nama atau kode SKU..." />
+              </div>
+              <select id="prodCatFilter" class="select-input" aria-label="Filter kategori"><option value="all">Semua Kategori</option></select>
+              <select id="prodStockFilter" class="select-input" aria-label="Filter stok">
+                <option value="all">Semua Stok</option>
+                <option value="low">Stok Menipis</option>
+                <option value="out">Stok Habis</option>
+                <option value="inactive">Nonaktif / Arsip</option>
+              </select>
+              <div class="spacer"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="exportProdCsvBtn"><span data-icon="download"></span> CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="openAddProdBtn"><span data-icon="plus"></span> Tambah Produk</button>
+            </div>
+
+            <div class="subtabs">
+              <button type="button" class="subtab active" id="prodViewTableBtn"><span data-icon="list"></span> Daftar Produk</button>
+              <button type="button" class="subtab" id="prodViewHistoryBtn"><span data-icon="history"></span> Riwayat Perubahan Stok</button>
+            </div>
+
+            <div id="prodTableView">
+              <div class="table-wrap">
+                <table class="data-table prod-table">
+                  <thead>
+                    <tr>
+                      <th>Produk</th>
+                      <th>Kategori</th>
+                      <th>Harga / Hari</th>
+                      <th class="stock-col">Stok Tersedia</th>
+                      <th>Tampil</th>
+                      <th class="actions-col">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prodTableBody"></tbody>
+                </table>
+              </div>
+              <div class="table-foot" id="prodTableCount">0 produk</div>
+            </div>
+
+            <div id="prodHistoryView" hidden>
+              <div class="history-filter-bar">
+                <select id="histProdFilter" class="select-input"><option value="">Semua Produk</option></select>
+                <button type="button" class="btn btn-outline btn-sm" id="histRefreshBtn"><span data-icon="refresh"></span> Muat Ulang</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table compact">
+                  <thead><tr><th>Waktu</th><th>Produk</th><th>Perubahan</th><th>Stok</th><th>Alasan & Referensi</th><th>Oleh</th></tr></thead>
+                  <tbody id="prodHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-transactions" hidden>
+          <div class="panel-card">
+            <div class="panel-toolbar">
+              <div class="search-box">
+                <span data-icon="search"></span>
+                <input type="search" id="trxSearch" placeholder="Kode, nama pelanggan, atau HP..." />
+              </div>
+              <select id="trxStatusFilter" class="select-input" aria-label="Filter status">
+                <option value="all">Semua Status</option>
+                <option value="pending">Menunggu Konfirmasi</option>
+                <option value="confirmed">Sedang Disewa</option>
+                <option value="completed">Selesai</option>
+                <option value="cancelled">Dibatalkan</option>
+              </select>
+              <select id="trxSourceFilter" class="select-input" aria-label="Filter sumber">
+                <option value="all">Semua Sumber</option>
+                <option value="online">Pesanan Website</option>
+                <option value="pos">Kasir (POS)</option>
+              </select>
+              <input type="date" id="trxDateFilter" class="select-input date-filter" title="Filter tanggal dibuat" />
+              <button type="button" class="icon-btn bordered sm" id="trxDateClear" title="Hapus filter tanggal" aria-label="Hapus filter tanggal"><span data-icon="x"></span></button>
+              <div class="spacer"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="exportTrxCsvBtn"><span data-icon="download"></span> CSV</button>
+              <button type="button" class="btn btn-dark btn-sm" id="trxRefreshBtn"><span data-icon="refresh"></span> Muat Ulang</button>
+            </div>
+            <div class="filter-summary" id="trxFilterSummary">Memuat transaksi...</div>
+            <div class="table-wrap">
+              <table class="data-table trx-table">
+                <thead>
+                  <tr>
+                    <th>Kode & Sumber</th>
+                    <th>Pelanggan & Jadwal</th>
+                    <th>Total & Bayar</th>
+                    <th>Status Pesanan</th>
+                    <th class="actions-col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="trxTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-settings" hidden>
+          <div class="settings-grid">
+            <form class="panel-card" id="settingsForm" novalidate>
+              <div class="panel-head"><h3>Pengaturan Toko & Website</h3><small>Tersimpan otomatis ke website</small></div>
+              <div class="settings-fields">
+                <div class="form-group">
+                  <label for="setStoreName">Nama Toko</label>
+                  <input type="text" id="setStoreName" maxlength="100" required />
+                </div>
+                <div class="form-group">
+                  <label for="setWaNumber">Nomor WhatsApp Toko</label>
+                  <input type="tel" id="setWaNumber" placeholder="082260069725" required />
+                  <small>Dipakai untuk tombol pesanan WhatsApp & tujuan konfirmasi pelanggan.</small>
+                </div>
+                <div class="form-group">
+                  <label for="setInstagram">Akun Instagram</label>
+                  <input type="text" id="setInstagram" placeholder="@kolono_camping_01" maxlength="100" />
+                </div>
+                <div class="form-group">
+                  <label for="setStoreHours">Jam Operasional</label>
+                  <input type="text" id="setStoreHours" maxlength="100" />
+                </div>
+                <div class="form-group">
+                  <label for="setStoreAddress">Alamat Lokasi Toko <small>(opsional, tampil di struk & kontak)</small></label>
+                  <textarea id="setStoreAddress" rows="2" maxlength="300"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="setReceiptFooter">Catatan Kaki Struk</label>
+                  <textarea id="setReceiptFooter" rows="3" maxlength="300"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="setMinStockAlert">Batas Peringatan Stok Menipis</label>
+                  <input type="number" id="setMinStockAlert" min="0" max="1000" required />
+                  <small>Produk aktif dengan stok ≤ angka ini akan ditandai menipis dan masuk daftar peringatan.</small>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="settingsSaveBtn"><span data-icon="check"></span> Simpan Pengaturan Toko</button>
+            </form>
+
+            <div class="settings-side">
+              <form class="panel-card" id="credentialsForm" novalidate>
+                <div class="panel-head"><h3>Username & Password Admin</h3><small>Sedang login sebagai <strong id="credCurrentUsernameLabel">admin</strong></small></div>
+                <div class="settings-fields">
+                  <div class="form-group">
+                    <label for="credNewUsername">Username Baru</label>
+                    <input type="text" id="credNewUsername" maxlength="40" required />
+                    <small>Huruf, angka, titik, strip, underscore (3-40 karakter).</small>
+                  </div>
+                  <div class="form-group">
+                    <label for="credNewPw">Password Baru</label>
+                    <input type="password" id="credNewPw" autocomplete="new-password" placeholder="Minimal 8 karakter" required minlength="8" />
+                  </div>
+                  <div class="form-group">
+                    <label for="credConfirmPw">Ulangi Password Baru</label>
+                    <input type="password" id="credConfirmPw" autocomplete="new-password" placeholder="Ketik ulang password baru" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="credCurrentPw">Password Saat Ini <small>(verifikasi)</small></label>
+                    <input type="password" id="credCurrentPw" autocomplete="current-password" placeholder="Masukkan password lama" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-dark" id="credSaveBtn"><span data-icon="lock"></span> Perbarui Akun Admin</button>
+              </form>
+
+              <div class="panel-card info-card">
+                <div class="panel-head"><h3>Backup & Keamanan Data</h3></div>
+                <ul class="info-list">
+                  <li>Database disimpan secara lokal di <code>data/kolono.sqlite</code> (tanpa perlu MySQL) dan sudah diproteksi <code>.htaccess</code> agar tidak bisa diunduh lewat browser.</li>
+                  <li>Backup rutin sangat mudah: salin file <code>data/kolono.sqlite</code> ke flashdisk atau folder aman saat toko tutup.</li>
+                  <li>Folder ini cocok dijalankan di XAMPP (Apache + PHP 8.2) maupun server PHP built-in.</li>
+                  <li>Waktu server saat ini (WITA): <strong id="sysServerTime">-</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="pfModalTitle">
+      <div class="modal-head">
+        <h3 id="pfModalTitle">Tambah Produk Baru</h3>
+        <button type="button" class="icon-btn" data-close-modal="productModal" aria-label="Tutup"><span data-icon="x"></span></button>
+      </div>
+      <form id="prodForm" novalidate class="modal-form-wrap">
+        <div class="modal-body">
+          <input type="hidden" id="pfId" value="" />
+          <input type="hidden" id="pfIconValue" value="tent" />
+          <div class="pf-grid">
+            <div class="form-group span-2">
+              <label for="pfName">Nama Produk <em>*</em></label>
+              <input type="text" id="pfName" maxlength="120" placeholder="Contoh: Tenda Dome 4 Orang" required />
+            </div>
+            <div class="form-group">
+              <label for="pfCode">Kode SKU <small>(kosongkan = otomatis)</small></label>
+              <input type="text" id="pfCode" maxlength="30" placeholder="TND-04" style="text-transform:uppercase;" />
+            </div>
+            <div class="form-group">
+              <label for="pfCategory">Kategori <em>*</em></label>
+              <input type="text" id="pfCategory" list="categoryDatalist" maxlength="60" value="Tenda" required />
+              <datalist id="categoryDatalist"></datalist>
+            </div>
+            <div class="form-group">
+              <label for="pfPrice">Harga Sewa per Hari (Rp) <em>*</em></label>
+              <input type="text" inputmode="numeric" id="pfPrice" placeholder="30000" required />
+            </div>
+            <div class="form-group">
+              <label for="pfStock">Stok Tersedia (unit) <em>*</em></label>
+              <input type="number" id="pfStock" min="0" max="1000000" value="5" required />
+            </div>
+            <div class="form-group">
+              <label for="pfBadge">Label / Badge Promo <small>(opsional)</small></label>
+              <input type="text" id="pfBadge" maxlength="30" placeholder="PALING LARIS" />
+            </div>
+            <div class="form-group">
+              <label for="pfSortOrder">Urutan Tampil</label>
+              <input type="number" id="pfSortOrder" value="50" min="0" max="99999" />
+            </div>
+            <div class="form-group span-2">
+              <span class="form-label">Ikon Produk</span>
+              <div class="icon-picker" id="pfIconGrid"></div>
+            </div>
+            <div class="form-group span-2">
+              <label for="pfDescription">Deskripsi Singkat</label>
+              <textarea id="pfDescription" rows="2" maxlength="400" placeholder="Penjelasan singkat keunggulan produk..."></textarea>
+            </div>
+            <div class="form-group span-2">
+              <label for="pfFeatures">Isi Paket / Fitur <small>(satu item per baris, terutama untuk kategori Paket)</small></label>
+              <textarea id="pfFeatures" rows="3" maxlength="1500" placeholder="Tenda 3-4 orang&#10;Kompor portable&#10;Set alat masak"></textarea>
+            </div>
+            <div class="check-row span-2">
+              <label class="switch-label"><input type="checkbox" id="pfActive" checked /><span class="switch-ui"></span><span>Tampilkan di katalog & kasir</span></label>
+              <label class="switch-label"><input type="checkbox" id="pfFeatured" /><span class="switch-ui"></span><span>Jadikan paket unggulan (warna gelap)</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="productModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="pfSubmitBtn">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="stockModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+      <div class="modal-head">
+        <h3 id="smTitle">Penyesuaian Stok</h3>
+        <button type="button" class="icon-btn" data-close-modal="stockModal" aria-label="Tutup"><span data-icon="x"></span></button>
+      </div>
+      <form id="stockForm" novalidate class="modal-form-wrap">
+        <div class="modal-body">
+          <div class="sm-prod-box">
+            <div><strong id="smProductName">-</strong><small id="smProductCode">-</small></div>
+            <div class="sm-stock-badge">Stok: <strong id="smCurrentStock">0</strong></div>
+          </div>
+          <div class="sm-mode-group" id="smModeGroup">
+            <label class="sm-mode"><input type="radio" name="smMode" value="add" checked /><span><strong>+ Tambah</strong><small>Barang masuk</small></span></label>
+            <label class="sm-mode"><input type="radio" name="smMode" value="subtract" /><span><strong>- Kurangi</strong><small>Rusak / hilang</small></span></label>
+            <label class="sm-mode"><input type="radio" name="smMode" value="set" /><span><strong>= Set Akhir</strong><small>Stok opname</small></span></label>
+          </div>
+          <div class="form-group">
+            <label for="smValue">Jumlah Unit</label>
+            <input type="number" id="smValue" min="0" max="1000000" value="1" required />
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-sm-chip="1">+1</button>
+              <button type="button" class="chip-btn" data-sm-chip="5">5</button>
+              <button type="button" class="chip-btn" data-sm-chip="10">10</button>
+              <button type="button" class="chip-btn" data-sm-chip="20">20</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="smReason">Alasan / Catatan</label>
+            <input type="text" id="smReason" maxlength="150" placeholder="Contoh: Restock barang baru datang" />
+          </div>
+          <div class="sm-preview" id="smPreview"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="stockModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="smSubmitBtn">Simpan Stok</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="paymentModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <div class="modal-head">
+        <h3 id="pmTitle">Pembayaran & Tagihan</h3>
+        <button type="button" class="icon-btn" data-close-modal="paymentModal" aria-label="Tutup"><span data-icon="x"></span></button>
+      </div>
+      <form id="paymentForm" novalidate class="modal-form-wrap">
+        <div class="modal-body">
+          <div class="pay-summary" id="payModalSummary"></div>
+          <div class="form-group">
+            <label for="pmMethod">Metode Pembayaran</label>
+            <select id="pmMethod" class="select-input full">
+              <option value="cash">Tunai (Cash)</option>
+              <option value="transfer">Transfer Bank</option>
+              <option value="qris">QRIS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pmAmountPaid">Jumlah Uang Diterima (Rp)</label>
+            <input type="text" inputmode="numeric" id="pmAmountPaid" class="money-lg" value="0" />
+            <div class="chip-row">
+              <button type="button" class="chip-btn accent" data-pm-quick="pas">Bayar Lunas (Uang Pas)</button>
+              <button type="button" class="chip-btn" data-pm-quick="half">DP 50%</button>
+              <button type="button" class="chip-btn" data-pm-quick="zero">Belum Bayar</button>
+            </div>
+          </div>
+          <details class="adv-bill">
+            <summary>Ubah Rincian Tagihan (Diskon / Biaya / Deposit)</summary>
+            <div class="pf-grid" style="margin-top:12px;">
+              <div class="form-group">
+                <label for="pmDiscount">Diskon (Rp)</label>
+                <input type="text" inputmode="numeric" id="pmDiscount" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="pmFee">Biaya Tambahan</label>
+                <input type="text" inputmode="numeric" id="pmFee" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="pmDeposit">Deposit</label>
+                <input type="text" inputmode="numeric" id="pmDeposit" value="0" />
+              </div>
+            </div>
+          </details>
+          <div class="form-group">
+            <label for="pmNotes">Catatan</label>
+            <textarea id="pmNotes" rows="2" maxlength="1000"></textarea>
+          </div>
+          <div class="sm-preview" id="pmPreview"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close-modal="paymentModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="pmSubmitBtn">Simpan Pembayaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="receiptModal" hidden>
+    <div class="modal-card receipt-modal-card" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+      <div class="modal-head">
+        <h3 id="receiptModalTitle">Struk Transaksi</h3>
+        <button type="button" class="icon-btn" data-close-modal="receiptModal" aria-label="Tutup struk"><span data-icon="x"></span></button>
+      </div>
+      <div class="modal-body" id="receiptModalBody"></div>
+      <div class="modal-foot receipt-foot">
+        <div id="receiptNormalFoot" class="receipt-foot-wrap">
+          <button type="button" class="btn btn-primary" id="receiptPrintBtn"><span data-icon="print"></span> Cetak Struk</button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-wa" id="receiptWaCustomerBtn" hidden><span data-icon="whatsapp" data-brand="1"></span> WA Pelanggan</a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline" id="receiptWaStoreBtn"><span data-icon="whatsapp" data-brand="1"></span> WA Toko</a>
+          <button type="button" class="btn btn-outline btn-sm" id="receiptCopyBtn">Salin Teks</button>
+        </div>
+        <div id="receiptPosFoot" class="receipt-foot-wrap" hidden>
+          <button type="button" class="btn btn-dark" id="posReceiptPrintBtn"><span data-icon="print"></span> Cetak Struk</button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-wa" id="posReceiptWaBtn"><span data-icon="whatsapp" data-brand="1"></span> Kirim WA</a>
+          <button type="button" class="btn btn-primary" id="posReceiptNewBtn">Transaksi Baru</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <div id="printArea" class="print-only" aria-hidden="true"></div>
+
+  <script src="icons.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
